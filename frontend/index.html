@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API密钥管理系统</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔑 API密钥管理系统</h1>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="keys">密钥管理</button>
+            <button class="tab-btn" data-tab="customers">客户管理</button>
+        </div>
+
+        <div id="keys" class="tab-content active">
+            <div class="section-header">
+                <h2>API密钥列表</h2>
+                <button class="btn-refresh" onclick="loadKeys()">🔄 刷新</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>客户</th>
+                            <th>套餐</th>
+                            <th>API Key</th>
+                            <th>今日调用</th>
+                            <th>总调用</th>
+                            <th>成功率</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="keys-body">
+                        <tr>
+                            <td colspan="7" class="loading">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="customers" class="tab-content">
+            <div class="section-header">
+                <h2>客户列表</h2>
+                <button class="btn-primary" onclick="openCustomerModal()">+ 新建客户</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>公司名</th>
+                            <th>联系邮箱</th>
+                            <th>套餐</th>
+                            <th>每日限额</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-body">
+                        <tr>
+                            <td colspan="7" class="loading">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCustomerModal()">&times;</span>
+            <h2>创建新客户</h2>
+            <form id="customer-form" onsubmit="createCustomer(event)">
+                <div class="form-group">
+                    <label for="company_name">公司名称 *</label>
+                    <input type="text" id="company_name" name="company_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact_email">联系邮箱 *</label>
+                    <input type="email" id="contact_email" name="contact_email" required>
+                </div>
+                <div class="form-group">
+                    <label for="plan_type">套餐类型 *</label>
+                    <select id="plan_type" name="plan_type" required>
+                        <option value="">请选择套餐</option>
+                        <option value="free">免费版 (100次/天)</option>
+                        <option value="basic">基础版 (1000次/天)</option>
+                        <option value="pro">专业版 (10000次/天)</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeCustomerModal()">取消</button>
+                    <button type="submit" class="btn-primary">创建</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="keys-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeKeysModal()">&times;</span>
+            <h2 id="keys-modal-title">客户API密钥</h2>
+            <div class="keys-actions">
+                <button class="btn-primary" onclick="generateNewKey()">+ 生成新密钥</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>API Key</th>
+                            <th>创建时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customer-keys-body">
+                        <tr>
+                            <td colspan="4" class="loading">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
